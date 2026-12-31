@@ -1,0 +1,45 @@
+---
+import data from '../data/banners.json';
+const items = data.items.filter((b) => b.enabled);
+---
+{items.length > 0 && (
+  <section class="banners" aria-label="特集バナー" data-banners>
+    <div class="banner-track">
+      {items.map((b, i) => (
+        <a class:list={['banner', 'banner-' + b.theme]} href={b.href} data-banner-slide hidden={i !== 0}>
+          <span class="banner-kicker">{b.kicker}</span>
+          <strong>{b.title}</strong>
+          <span class="banner-sub">{b.sub}</span>
+        </a>
+      ))}
+    </div>
+    {items.length > 1 && (
+      <div class="banner-dots" role="tablist" aria-label="バナー切り替え">
+        {items.map((b, i) => (
+          <button type="button" data-banner-dot={i} aria-label={b.kicker} aria-current={i === 0 ? 'true' : 'false'} class:list={[{ active: i === 0 }]} />
+        ))}
+      </div>
+    )}
+  </section>
+)}
+<script>
+  document.querySelectorAll('[data-banners]').forEach((root) => {
+    const slides = [...root.querySelectorAll('[data-banner-slide]')];
+    const dots = [...root.querySelectorAll('[data-banner-dot]')];
+    if (slides.length < 2) return;
+    let cur = 0, timer;
+    const show = (n) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => (s.hidden = i !== cur));
+      dots.forEach((d, i) => { d.classList.toggle('active', i === cur); d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+    };
+    const play = () => { timer = setInterval(() => show(cur + 1), 5000); };
+    const stop = () => clearInterval(timer);
+    dots.forEach((d, i) => d.addEventListener('click', () => { stop(); show(i); play(); }));
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', play);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', play);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+  });
+</script>
