@@ -6,7 +6,7 @@ const items = data.items.filter((b) => b.enabled);
   <section class="banners" aria-label="特集バナー" data-banners>
     <div class="banner-track">
       {items.map((b, i) => (
-        <a class:list={['banner', 'banner-' + b.theme]} href={b.href} data-banner-slide hidden={i !== 0}>
+        <a class:list={['banner', 'banner-' + b.theme]} href={b.href} style={b.image ? `background-image:linear-gradient(90deg,rgba(30,5,50,.82) 30%,rgba(30,5,50,.15) 65%),url(${b.image})` : undefined} data-banner-slide hidden={i !== 0}>
           <span class="banner-kicker">{b.kicker}</span>
           <strong>{b.title}</strong>
           <span class="banner-sub">{b.sub}</span>
