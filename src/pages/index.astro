@@ -1,0 +1,54 @@
+---
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Cards from '../components/Cards.astro';
+import { categories, entrances } from '../data/categories';
+import { library, urlFor } from '../data/library';
+const posts = await library();
+const pick = posts.find((p) => p.data.category === 'genre') ?? posts[0];
+---
+
+<Layout>
+  <div class="wrap">
+    <section class="hero">
+      <h1>
+        <img
+          src="/images/garden.webp"
+          width="2560"
+          height="1440"
+          fetchpriority="high"
+          alt="裏庭書店　シチュで選ぶ短編漫画の紹介"
+        />
+      </h1>
+      {pick && (
+        <a href={urlFor(pick)}>
+          <span>今夜の特集</span>
+          <strong>{pick.data.title}</strong>
+          <Icon name="arrow" size={18} />
+        </a>
+      )}
+    </section>
+    <nav class="entrances" aria-label="目的別に探す">
+      {entrances.map((id) => (
+        <a href={'/category/' + id + '/'}>
+          <Icon name={categories[id].icon} size={28} />
+          {categories[id].short}
+          <Icon name="right" size={15} />
+        </a>
+      ))}
+    </nav>
+    <section class="latest" id="latest">
+      <div class="section-title">
+        <h2>
+          <Icon name="leaf" size={26} />
+          新着記事
+        </h2>
+        <a href="/articles/">
+          すべての記事
+          <Icon name="arrow" size={18} />
+        </a>
+      </div>
+      <Cards posts={posts.slice(0, 6)} />
+    </section>
+  </div>
+</Layout>

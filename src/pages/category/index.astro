@@ -1,0 +1,20 @@
+---
+import Inner from '../../components/Inner.astro';
+import Icon from '../../components/Icon.astro';
+import { categories, categoryIds } from '../../data/categories';
+import { library } from '../../data/library';
+const posts = await library();
+---
+
+<Inner title="カテゴリ一覧">
+  <nav class="cat-list" aria-label="カテゴリ一覧">
+    {categoryIds.map((id) => (
+      <a href={'/category/' + id + '/'}>
+        <Icon name={categories[id].icon} size={27} />
+        <h2>{categories[id].title}</h2>
+        <span>{posts.filter((p) => p.data.category === id).length}件の記事</span>
+        <Icon name="right" size={16} />
+      </a>
+    ))}
+  </nav>
+</Inner>

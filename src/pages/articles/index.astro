@@ -1,0 +1,35 @@
+---
+import Inner from '../../components/Inner.astro';
+import Cards from '../../components/Cards.astro';
+import Icon from '../../components/Icon.astro';
+import { library } from '../../data/library';
+const posts = await library();
+---
+
+<Inner title="すべての記事" wide>
+  <label class="search">
+    <Icon name="search" size={24} />
+    <input id="query" type="search" aria-label="記事を検索" placeholder="タイトル・カテゴリ・タグで検索" />
+  </label>
+  <p id="count" role="status">
+    {posts.length}件の記事
+  </p>
+  <Cards posts={posts} />
+</Inner>
+<script>
+  const query = document.querySelector<HTMLInputElement>('#query')!;
+  const normalize = (s: string) => s.normalize('NFKC').toLowerCase();
+  function search() {
+    let n = 0;
+    const words = normalize(query.value).trim().split(/\s+/);
+    for (const el of document.querySelectorAll<HTMLElement>('.card')) {
+      el.hidden = !words.every((w) => normalize(el.dataset.keywords!).includes(w));
+      if (!el.hidden) n++;
+    }
+    document.querySelector('#count')!.textContent = n
+      ? n + '件の記事'
+      : '該当する記事はありません。別の言葉でお試しください。';
+  }
+  query.addEventListener('input', search);
+  window.addEventListener('pageshow', search);
+</script>

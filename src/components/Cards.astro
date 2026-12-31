@@ -1,0 +1,81 @@
+---
+import type { Post } from '../data/library';
+import { displayDate, urlFor } from '../data/library';
+import { categories } from '../data/categories';
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+<div class="cards">
+  {posts.map((post) => {
+    const d = post.data;
+    const category = categories[d.category];
+    const theme = d.tags.includes('喫茶店')
+      ? 'cup'
+      : d.tags.includes('雨宿り')
+        ? 'rain'
+        : d.tags.includes('終電')
+          ? 'train'
+          : 'books';
+    return (
+      <a class="card" href={urlFor(post)} data-keywords={[d.title, category.title, ...d.tags].join(' ')}>
+        {d.thumbnail ? (
+          <img class="thumb" src={d.thumbnail} alt="" loading="lazy" />
+        ) : (
+          <div aria-hidden="true" class={'thumb motif ' + theme}>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 360 200"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M33 162Q10 113 47 59M313 143Q350 90 326 41" opacity=".5" />
+              <g fill="currentColor" stroke="none" opacity=".56">
+                <path d="M29 150Q43 136 38 114Q22 132 29 150M25 135Q4 122 6 100Q24 115 25 135M25 111Q41 108 47 89Q28 95 25 111M31 87Q17 74 25 54Q35 69 31 87M37 74Q59 68 63 38Q44 45 37 74M29 149Q12 148 0 136Q2 164 40 174Z" />
+                <path
+                  transform="rotate(180 180 100)"
+                  d="M29 150Q43 136 38 114Q22 132 29 150M25 135Q4 122 6 100Q24 115 25 135M25 111Q41 108 47 89Q28 95 25 111M31 87Q17 74 25 54Q35 69 31 87M37 74Q59 68 63 38Q44 45 37 74M29 149Q12 148 0 136Q2 164 40 174Z"
+                />
+              </g>
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M102 52l2 8 7 2-7 2-2 8-2-8-7-2 7-2ZM264 118l2 10 8 2-8 2-2 10-2-10-8-2 8-2ZM244 31l1 6 5 1-5 1-1 6-1-6-5-1 5-1ZM79 136l1 6 5 1-5 1-1 6-1-6-5-1 5-1Z"
+              />
+              <circle cx="180" cy="100" r="70" opacity=".25" />
+              {theme === 'rain' && (
+                <g transform="rotate(15 180 100)">
+                  <path d="M130 98a50 42 0 1 1 100 0q-11-11-23 0-12-11-27 0-15-11-27 0-11-11-23 0ZM153 98q0-32 27-42 26 10 27 42M180 48v8m0 42v41a9 9 0 1 1-18 0M180 57v41M140 119v8m10-18v7m46 9v8m16-25v9m11 7v7M134 66v8m76-28v8" />
+                </g>
+              )}
+              {theme === 'cup' && (
+                <path d="M138 90h73q0 45-32 45h-9q-32 0-32-45Zm1 8h71m0 1q26-9 19 7-4 10-25 13m-75 17h94q-5 8-24 8h-48q-17 0-22-8Zm36-57c-12-12 12-15 0-27m12 24c-12-12 12-16 0-29m12 32c-9-9 9-12 1-22" />
+              )}
+              {theme === 'train' && (
+                <path d="M150 64q0-12 30-12t30 12v56q0 11-11 11h-38q-11 0-11-11ZM156 74h48v26h-48zM180 74v26m-9-36h18M174 114h12m-23-4a4 4 0 1 0 .1 0m34 0a4 4 0 1 0 .1 0M165 131l-17 20m47-20 17 20m-53-13h42m-48 7h54" />
+              )}
+              {theme === 'books' && (
+                <path d="M136 68h22v70h-22zm24-11h19v81h-19zm23 13 19-5 20 68-19 5ZM130 139h100m-93-58h20m3 45h19" />
+              )}
+            </svg>
+          </div>
+        )}
+        <div class="meta">
+          <span>{category.title}</span>
+          <time datetime={d.date}>{displayDate(d.date)}</time>
+        </div>
+        <h3>{d.title}</h3>
+        <div class="tags">
+          {d.tags.map((tag) => (
+            <span>#{tag}</span>
+          ))}
+        </div>
+      </a>
+    );
+  })}
+</div>

@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import type { Product } from '../data/schema';
+interface Props {
+  items: Product[];
+  ranking?: boolean;
+}
+const { items, ranking = false } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="products">
+    <h2>作品ページへ（PR含む）</h2>
+    {items.map((item, index) => (
+      <a href={item.url} rel="sponsored nofollow noopener noreferrer" target="_blank">
+        <span class="pr">PR</span>
+        <strong>
+          {ranking && index + 1 + '位　'}
+          {item.name}
+        </strong>
+        <span>{item.price.toLocaleString('ja-JP')}円</span>
+        <Icon name="external" size={17} />
+      </a>
+    ))}
+    <p>リンク先は外部の販売サイトです。最新の価格・販売条件は作品ページでご確認ください。</p>
+  </section>
+)}

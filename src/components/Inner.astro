@@ -1,0 +1,32 @@
+---
+import Layout from './Layout.astro';
+import Icon from './Icon.astro';
+interface Props {
+  title: string;
+  description?: string;
+  wide?: boolean;
+  article?: boolean;
+  noindex?: boolean;
+  parent?: [string, string];
+}
+const { title, wide, parent, ...meta } = Astro.props;
+---
+
+<Layout title={title} {...meta}>
+  <div class:list={['wrap', 'inner', { narrow: !wide }]}>
+    <nav class="crumbs" aria-label="パンくず">
+      <a href="/">ホーム</a>
+      <Icon name="right" size={13} />
+      {parent && (
+        <>
+          <a href={parent[0]}>{parent[1]}</a>
+          <Icon name="right" size={13} />
+        </>
+      )}
+      <span>{title}</span>
+    </nav>
+    <slot name="before" />
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</Layout>

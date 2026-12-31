@@ -1,0 +1,48 @@
+---
+import Inner from '../../components/Inner.astro';
+import Cards from '../../components/Cards.astro';
+import Products from '../../components/Products.astro';
+import Icon from '../../components/Icon.astro';
+import { categories, categoryIds, type Category } from '../../data/categories';
+import { library, displayDate } from '../../data/library';
+import sales from '../../data/sales.json';
+import ranking from '../../data/ranking.json';
+import { daily } from '../../data/schema';
+export function getStaticPaths() {
+  return categoryIds.map((id) => ({ params: { id } }));
+}
+const id = Astro.params.id as Category;
+const feed = id === 'sale' ? daily.parse(sales) : id === 'ranking' ? daily.parse(ranking) : null;
+const posts = (await library()).filter((p) => p.data.category === id);
+const cat = categories[id];
+---
+
+<Inner title={cat.title} description={cat.intro} wide parent={['/category/', 'カテゴリ一覧']}>
+  <p class="intro">{cat.intro}</p>
+  {feed?.items.length && feed.updated ? (
+    <section class="feed">
+      <p>
+        {displayDate(feed.updated)} 更新　{feed.note}
+      </p>
+      <Products items={feed.items} ranking={id === 'ranking'} />
+    </section>
+  ) : null}
+  {posts.length > 0 ? (
+    <Cards posts={posts} />
+  ) : (
+    !feed?.items.length && (
+      <div class="empty">
+        <Icon name={cat.icon} size={40} />
+        <p>現在、{cat.title}の掲載はありません。</p>
+        <a class="back" href="/articles/">
+          新着記事を読む
+          <Icon name="arrow" />
+        </a>
+      </div>
+    )
+  )}
+  <a class="back" href="/category/">
+    カテゴリ一覧へ
+    <Icon name="arrow" />
+  </a>
+</Inner>

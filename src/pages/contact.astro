@@ -1,0 +1,27 @@
+---
+import Inner from '../components/Inner.astro';
+import Icon from '../components/Icon.astro';
+import settings from '../data/site.json';
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() || settings.contactEmail.trim();
+if (email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email))
+  throw Error('PUBLIC_CONTACT_EMAIL を確認してください');
+---
+
+<Inner title="お問い合わせ">
+  <div class="prose">
+    {email ? (
+      <>
+        <p>
+          掲載内容の訂正や削除のご依頼、ご質問はメールで受け付けています。記事に関するご連絡には、該当ページのURLを添えてください。
+        </p>
+        <a class="back" href={'mailto:' + email}>
+          <Icon name="mail" />
+          {email}
+        </a>
+      </>
+    ) : (
+      <p>お問い合わせ窓口は現在準備中です。</p>
+    )}
+    <p>ご購入やお支払いについては、各販売サイトにお問い合わせください。</p>
+  </div>
+</Inner>

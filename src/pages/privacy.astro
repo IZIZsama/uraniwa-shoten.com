@@ -1,0 +1,33 @@
+---
+import Inner from '../components/Inner.astro';
+const analytics = !!import.meta.env.PUBLIC_GA4_ID?.trim();
+---
+
+<Inner title="プライバシーポリシー">
+  <div class="prose">
+    <h2>年齢確認とCookie</h2>
+    <p>
+      18歳以上であると確認された場合、その結果をお使いのブラウザのCookieに最長365日間保存します。生年月日は取得しません。Cookieを削除すると、再び年齢確認が表示されます。
+    </p>
+    <h2>アクセス解析</h2>
+    {analytics ? (
+      <p>
+        サイト改善のため、入店後にGoogle
+        アナリティクス（GA4）を利用します。Cookieなどを使って、閲覧ページや流入元、利用端末などの情報をGoogleが収集します。詳しくは
+        <a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのデータの取り扱い</a>
+        をご覧ください。ブラウザの設定でCookieを制限できます。
+      </p>
+    ) : (
+      <p>現在、Google アナリティクスによる計測は行っていません。</p>
+    )}
+    <h2>広告と外部サービス</h2>
+    <p>
+      当サイトはアフィリエイト広告を利用しています。PRリンクを開いたときやYouTubeの動画を再生したときに、外部サービスがCookieなどを利用する場合があります。各サービスのプライバシーポリシーをご確認ください。
+    </p>
+    <h2>お問い合わせの情報</h2>
+    <p>
+      メールでいただいた連絡先と内容は、回答や掲載内容の確認に使用します。ご質問は
+      <a href="/contact/">お問い合わせ</a>からお願いします。
+    </p>
+  </div>
+</Inner>

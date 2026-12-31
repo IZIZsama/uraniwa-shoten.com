@@ -1,0 +1,265 @@
+---
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+---
+
+<div id="gate">
+  <div class="scene" aria-hidden="true"></div>
+  <div class="paper" role="dialog" aria-modal="true" aria-labelledby="question" aria-describedby="notice">
+    <Brand vertical />
+    <div class="ornament" aria-hidden="true">
+      <i></i>
+    </div>
+    <h2 id="question" tabindex="-1">
+      18歳以上ですか？
+    </h2>
+    <p id="notice">
+      当サイトは成人向け漫画を紹介しています。
+      <br />
+      18歳未満の方はご利用いただけません。
+    </p>
+    <div class="choices">
+      <button id="enter">
+        はい、入店します
+        <Icon name="arrow" />
+      </button>
+      <button id="leave">いいえ、退出します</button>
+    </div>
+    <p class="remember">
+      <Icon name="lock" size={14} />
+      年齢確認の結果はCookieに保存されます
+    </p>
+    <noscript>入店にはJavaScriptを有効にしてください。</noscript>
+  </div>
+</div>
+<style is:global>
+  html:not([data-adult]) #site,
+  html[data-adult] #gate {
+    display: none !important;
+  }
+  #gate {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(24px, 5vw, 48px) 16px;
+    background: var(--night);
+    overflow: hidden;
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    filter: grayscale(1) brightness(1.2);
+    mix-blend-mode: luminosity;
+    opacity: 0.82;
+    background: url(/images/garden.webp) 95% center/cover no-repeat;
+  }
+  .paper {
+    width: min(100%, 430px);
+    background: linear-gradient(118deg, #fff, #fdf9ff);
+    color: var(--ink);
+    border-radius: 17px;
+    text-align: center;
+    box-shadow: 0 25px 85px #21083855;
+    position: relative;
+    padding: 39px 24px 36px;
+  }
+  .paper::before {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border-radius: 10px;
+    border: 1px solid #d6bfdf99;
+    pointer-events: none;
+  }
+  .ornament {
+    margin: 21px auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    color: var(--pink);
+  }
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    width: 30%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #de81ad);
+  }
+  .ornament::after {
+    transform: rotate(180deg);
+  }
+  .ornament i {
+    width: 15px;
+    height: 19px;
+    background: currentColor;
+    clip-path: polygon(50% 0, 59% 40%, 100% 50%, 59% 58%, 50% 100%, 41% 58%, 0 50%, 41% 40%);
+  }
+  #question {
+    font-size: clamp(23px, 6.8vw, 32px);
+    line-height: 1.45;
+    letter-spacing: 0.06em;
+    margin: 0;
+    padding-left: 0.3em;
+    outline: none;
+  }
+  #notice {
+    margin: 12px -10px 24px;
+    font-size: clamp(11px, 3.45vw, 14px);
+    color: #504659;
+    line-height: 1.95;
+  }
+  .choices {
+    display: grid;
+    gap: 12px;
+  }
+  .choices button {
+    position: relative;
+    width: 100%;
+    background: transparent;
+    color: var(--link);
+    padding: 0;
+    border: 1px solid #9978c6;
+    border-radius: 7px;
+    height: 50px;
+    letter-spacing: 0.065em;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .choices button:hover {
+    background: #f3eaff;
+  }
+  #enter {
+    color: var(--on-brand);
+    background: var(--action);
+    border: none;
+    height: 54px;
+    font-size: 16px;
+  }
+  #enter:hover {
+    background: var(--action-hover);
+  }
+  #enter svg {
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .remember {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 21px -12px 0;
+    font-size: clamp(10px, 2.8vw, 12px);
+    color: var(--sub);
+  }
+  @media (min-width: 500px) {
+    .paper {
+      padding: 44px 46px 40px;
+    }
+  }
+  @media (max-aspect-ratio: 3/5) and (min-height: 760px) and (max-width: 799px) {
+    .scene {
+      background-position: 73% center;
+    }
+    #gate {
+      padding-top: clamp(76px, calc(620px - 56svh), 215px);
+    }
+  }
+  @media (min-aspect-ratio: 4/5) and (max-width: 799px) {
+    .scene {
+      background-size: 210% auto;
+      background-position: 100% center;
+    }
+  }
+  @media (min-width: 800px) {
+    #gate {
+      justify-content: flex-start;
+      padding-inline: 0;
+    }
+    .scene {
+      background-size: 100% 100%;
+      background-position: center;
+    }
+    .scene::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, #1c1c1c 5%, #282828 54%);
+      mask-image: radial-gradient(ellipse 34% 32% at 31% 49%, black 69%, transparent 95%);
+    }
+    .paper {
+      width: clamp(420px, 36vw, 500px);
+      margin-left: max(6vw, 31vw - clamp(210px, 18vw, 250px));
+      padding: clamp(38px, 5.2vh, 58px) clamp(44px, 4.2vw, 62px);
+    }
+    .choices {
+      gap: 14px;
+    }
+    .choices button {
+      height: 52px;
+    }
+    #enter {
+      height: 57px;
+    }
+    .ornament {
+      margin: 24px auto;
+    }
+    #notice {
+      margin: 14px -12px 29px;
+      font-size: 14px;
+    }
+    .remember {
+      margin-top: 24px;
+    }
+  }
+  @media (min-width: 800px) and (max-aspect-ratio: 7/5) {
+    .scene {
+      background-size: cover;
+      background-position: 62% center;
+    }
+    .scene::after {
+      background: linear-gradient(90deg, #171717 0%, #232323 45%, transparent 65%);
+      mask-image: linear-gradient(transparent 20%, black 36% 62%, transparent 80%);
+    }
+  }
+  @media (min-width: 800px) and (max-aspect-ratio: 1/1) {
+    #gate {
+      justify-content: center;
+    }
+    .scene {
+      background-position: 100% center;
+      background-size: max(212%, 178svh) auto;
+    }
+    .scene::after {
+      display: none;
+    }
+    .paper {
+      margin-left: 0;
+    }
+  }
+  @media (max-height: 720px) {
+    #gate {
+      padding-block: 20px;
+    }
+    .paper {
+      padding-block: 30px;
+    }
+    .ornament {
+      margin: 14px auto;
+    }
+    #notice {
+      margin-block: 10px 19px;
+    }
+    .remember {
+      margin-top: 16px;
+    }
+  }
+</style>

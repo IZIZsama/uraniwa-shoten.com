@@ -1,0 +1,78 @@
+---
+import Inner from '../../components/Inner.astro';
+import Cards from '../../components/Cards.astro';
+import Products from '../../components/Products.astro';
+import Icon from '../../components/Icon.astro';
+import { render } from 'astro:content';
+import { library, displayDate, type Post } from '../../data/library';
+import { categories } from '../../data/categories';
+export async function getStaticPaths() {
+  const all = await library();
+  return all.map((post) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      related: all.filter((p) => p.id !== post.id && p.data.category === post.data.category).slice(0, 3),
+    },
+  }));
+}
+interface Props {
+  post: Post;
+  related: Post[];
+}
+const { post, related } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const category = categories[d.category].title;
+const path = '/category/' + d.category + '/';
+---
+
+<Inner title={d.title} description={d.description} article noindex={d.sample} parent={[path, category]}>
+  <div slot="before" class="meta">
+    <a href={path}>{category}</a>
+    <time datetime={d.date}>{displayDate(d.date)}</time>
+  </div>
+  <div class="tags">
+    {d.tags.map((t) => (
+      <span>#{t}</span>
+    ))}
+  </div>
+  {d.sample && (
+    <p class="sample">サンプル記事です。作品・価格は架空で、PRボタンは例示用サイトに移動します。</p>
+  )}
+  {d.products.length > 0 && <p class="disclosure">この記事はアフィリエイト広告（PR）を含みます。</p>}
+  {d.youtube_id && (
+    <button class="movie" data-video={d.youtube_id}>
+      <Icon name="film" size={48} />
+      YouTube動画を再生
+    </button>
+  )}
+  <article class="prose">
+    <Content />
+  </article>
+  <Products items={d.products} />
+  {related.length > 0 && (
+    <section class="related">
+      <h2>関連記事</h2>
+      <Cards posts={related} />
+    </section>
+  )}
+  <a class="back" href={path}>
+    {category}をもっと見る
+    <Icon name="arrow" />
+  </a>
+</Inner>
+<script>
+  const play = document.querySelector<HTMLButtonElement>('[data-video]');
+  play?.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.className = 'movie';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + play.dataset.video + '?autoplay=1';
+    frame.title = document.title + 'の紹介動画';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    play.replaceWith(frame);
+    frame.focus();
+  });
+</script>
