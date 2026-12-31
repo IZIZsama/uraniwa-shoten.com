@@ -2,6 +2,7 @@
 import Layout from '../components/Layout.astro';
 import Icon from '../components/Icon.astro';
 import Cards from '../components/Cards.astro';
+import Banners from '../components/Banners.astro';
 import { categories, entrances } from '../data/categories';
 import { library, urlFor } from '../data/library';
 const posts = await library();
@@ -28,6 +29,7 @@ const pick = posts.find((p) => p.data.category === 'genre') ?? posts[0];
         </a>
       )}
     </section>
+    <Banners />
     <nav class="entrances" aria-label="目的別に探す">
       {entrances.map((id) => (
         <a href={'/category/' + id + '/'}>
