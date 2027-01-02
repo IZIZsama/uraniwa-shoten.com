@@ -3,6 +3,7 @@ title: "ファンタジー×マッチングアプリ｜『マッチングアプ�
 date: "2027-01-01"
 category: sale
 thumbnail: ""
+youtube_id: "rPlXxyiH8oc"
 tags: ["ファンタジー", "エルフ", "ハーレム", "セール"]
 description: "マッチングアプリで出会ったのは芋っぽいエルフ。現代×ファンタジーのギャップが楽しい短編。63P、385円（50%OFF、2月15日13:59まで）。"
 products:
